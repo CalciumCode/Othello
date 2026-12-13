@@ -14,7 +14,7 @@ DIRECTIONS = [
 ]
 
 class KMiniMax:
-    MAXDEPTH = 3
+    MAXDEPTH = 9
     WEIGHT_WIN = 1000
     WEIGHT_LOSS = 1000
     WEIGHT_MATRIX = [
@@ -72,7 +72,7 @@ class KMiniMax:
                 return self.minimax(board, not maxing, depth + 1)
                
         if depth >= self.MAXDEPTH:
-                return self.get_score(board) - depth
+                return self.get_score(board)
         
         if maxing:
             best_score = -float('inf')
