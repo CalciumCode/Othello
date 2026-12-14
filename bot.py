@@ -49,7 +49,6 @@ class KMiniMax:
             b = copy.deepcopy(self.game.board)
             Othello.make_move(b, self.key, move)
             score = self.minimax(b, maxing= False, depth=0)
-
             if score > best_score:
                 best_score = score
                 best_move = move
@@ -72,9 +71,7 @@ class KMiniMax:
         else:
             if len(ms) < 1:
                 return self.minimax(board, not maxing, depth + 1)
-               
-       
-        
+                  
         if maxing:
             best_score = -float('inf')
             for m in ms: 
