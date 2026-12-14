@@ -62,7 +62,7 @@ async def main():
                     if event.type == pygame.MOUSEBUTTONDOWN and GAME.players[p] == None:
                         pos = (event.pos[1] // CELL_SIZE, event.pos[0] // CELL_SIZE)
                         for m in lm:
-                            print(m.index)
+                            #print(m.index)
                             if pos == m.index:
                                 Othello.make_move(GAME.board, p, m)
                                 id = (id + 1) % len(plrs)

@@ -14,7 +14,7 @@ DIRECTIONS = [
 ]
 
 class KMiniMax:
-    MAXDEPTH = 9
+    MAXDEPTH = 3
     WEIGHT_WIN = 1000
     WEIGHT_LOSS = 1000
     WEIGHT_MATRIX = [
@@ -33,14 +33,12 @@ class KMiniMax:
         self.key = gkey
         self.name = "KMiniMax"
 
-    def get_score(self, board) -> int:
+    def hueristic(self, board) -> int:
         scr = 0
         for i in range(len(board)):
             for j in range(len(board)):
                 if board[i][j] == self.key:
                     scr += self.WEIGHT_MATRIX[i][j]
-                elif board[i][j] != Othello.EMPTY:
-                     scr -= self.WEIGHT_MATRIX[i][j]
 
         return scr
 
@@ -60,9 +58,13 @@ class KMiniMax:
             Othello.make_move(self.game.board, self.key, best_move)
 
     def minimax(self, board : list[list], maxing: bool, depth: int) -> int:
+        print(depth)
         ms = Othello.get_legal_moves(board, self.key)
-
+        if depth >= self.MAXDEPTH:
+                print("p")
+                return self.hueristic(board)
         if Othello.is_terminal(board):
+            print("c")
             if Othello.get_winner(board) == self.key:
                 return self.WEIGHT_WIN - depth
             else:
@@ -71,14 +73,13 @@ class KMiniMax:
             if len(ms) < 1:
                 return self.minimax(board, not maxing, depth + 1)
                
-        if depth >= self.MAXDEPTH:
-                return self.get_score(board)
+       
         
         if maxing:
             best_score = -float('inf')
             for m in ms: 
                 b = copy.deepcopy(board)
-                self.game.make_move(b, self.key, m)
+                Othello.make_move(b, self.key, m)
                 s = self.minimax(b, False, depth + 1)
                 if s > best_score:
                     best_score = s
@@ -88,7 +89,7 @@ class KMiniMax:
             best_score = float('inf')
             for m in ms:
                 b = copy.deepcopy(board)
-                Othello.make_move(b, self.key, m)
+                Othello.make_move(b, "B", m)
                 s = self.minimax(b, True, depth + 1)
                 if s < best_score:
                     best_score = s

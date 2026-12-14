@@ -32,7 +32,7 @@ class Othello:
         i = move.index[0]
         j = move.index[1]
         board[i][j] = key
-        print(move.flipD)
+        #print(move.flipD)
         for d in move.flipD:
             ii = i + d[0]
             jj = j + d[1]
@@ -73,7 +73,7 @@ class Othello:
     def is_terminal(board):
         for i in board:
             for j in i:
-                if i == Othello.EMPTY:
+                if j == Othello.EMPTY:
                     return False
         return True
 
